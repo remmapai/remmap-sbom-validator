@@ -1,0 +1,46 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "metadata": {
+    "timestamp": "not-a-timestamp"
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "dup-ref",
+      "name": "requests",
+      "version": "latest",
+      "purl": "invalid-purl",
+      "hashes": [
+        {
+          "alg": "MD5",
+          "content": "d41d8cd98f00b204e9800998ecf8427e"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "dup-ref",
+      "name": "",
+      "version": ""
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "dup-ref",
+      "dependsOn": [
+        "missing-ref"
+      ]
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "id": "CVE-2026-0001"
+    }
+  ]
+}

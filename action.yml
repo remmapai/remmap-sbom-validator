@@ -1,0 +1,39 @@
+name: "RemMap SBOM Validator"
+description: "Offline CycloneDX & SPDX SBOM quality, NTIA Minimum Elements, and CISA 2025 compliance validator with SARIF 2.1.0 output."
+author: "RemMap"
+branding:
+  icon: "check-square"
+  color: "green"
+inputs:
+  path:
+    description: "SBOM JSON file or directory to validate"
+    required: false
+    default: "."
+  fail-on:
+    description: "Minimum severity to fail CI: critical, high, medium, low, info, none"
+    required: false
+    default: "high"
+  ntia-min-score:
+    description: "Optional minimum NTIA completeness score (0-100) to pass CI"
+    required: false
+    default: ""
+  ignore:
+    description: "Comma-separated rule IDs to ignore (e.g. SBOM017,SBOM022)"
+    required: false
+    default: ""
+  sarif-file:
+    description: "Optional path to write SARIF 2.1.0 report"
+    required: false
+    default: ""
+runs:
+  using: "composite"
+  steps:
+    - name: Run remmap-sbom-validator
+      shell: bash
+      env:
+        INPUT_PATH: ${{ inputs.path }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        INPUT_NTIA_MIN_SCORE: ${{ inputs.ntia-min-score }}
+        INPUT_IGNORE: ${{ inputs.ignore }}
+        INPUT_SARIF_FILE: ${{ inputs.sarif-file }}
+      run: bash "${GITHUB_ACTION_PATH}/scripts/action-run.sh"
