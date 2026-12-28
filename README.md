@@ -1,3 +1,10 @@
+> **Consolidated into flagship [`remmapai/remmap`](https://github.com/remmapai/remmap) (`v0.10.0+`).**
+>
+> All rules and capabilities from `remmap-sbom-validator` (SBM001-SBM007 & SBOM001-SBOM024, 31 rules) now live in the unified modular flagship CLI (`pip install remmap` / `uvx remmap`) under `remmap sbom <path>` (module: `supply-chain`).
+> This standalone repository is archived for historical reference. Please open issues and pull requests in [`remmapai/remmap`](https://github.com/remmapai/remmap).
+
+---
+
 # remmap-sbom-validator
 
 [![CI](https://github.com/remmapai/remmap-sbom-validator/actions/workflows/ci.yml/badge.svg)](https://github.com/remmapai/remmap-sbom-validator/actions/workflows/ci.yml)
